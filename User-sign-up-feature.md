@@ -1,0 +1,1 @@
+![User sign-up](./images/UserSignUp2017-05-16.png)
