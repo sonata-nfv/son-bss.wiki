@@ -18,6 +18,6 @@
 
 <p align="center"><img src="https://github.com/sonata-nfv/son-bss/wiki/images/ServiceInstantiationStep3.png" />
 
-### 4. Check that the request is listed in the "Requests" section.
+### 5. Check that the request is listed in the "Requests" section.
 
 <p align="center"><img src="https://github.com/sonata-nfv/son-bss/wiki/images/Requests.png" />
