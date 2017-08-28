@@ -15,4 +15,4 @@
 <p align="center"><img src="https://github.com/sonata-nfv/son-bss/wiki/images/UserLogin.png" />
 
 # Next Step: 
-[Login SONATA's BSS](https://github.com/sonata-nfv/son-bss/wiki/User-login)
+[Login SONATA's BSS](https://github.com/sonata-nfv/son-bss/wiki/Usage-User-login)
