@@ -1,3 +1,5 @@
+<p align="center"><img src="https://github.com/sonata-nfv/son-bss/wiki/images/sonata_logo_400px.png" /></p>
+
 # Login page
 ### 1. Fill the login form with your username and password and press the "Login" button: 
 
