@@ -2,11 +2,13 @@
 
 # Installation
 
-## son-install installation
+There are several options to install the BSS module:
+
+## 1. Sonata Service Platform installation (recommended)
 
 This component can be deployed using the [son-install](https://github.com/sonata-nfv/son-install) script. This script deploys the entire SONATA Service Platform and the BSS is deployed like a Docker container.
 
-## Grunt installation
+## 2. Grunt installation
 
 ### Prerequisites
 
@@ -38,7 +40,7 @@ node ./node_modules/protractor/bin/webdriver-manager update
 ### 4. Execute the grunt command
 
 ```
-grunt serve:<serve_value> --gkApiUrl=http://localhost:1338/mock --suite=unitTests --hostname=localhost --protocol=http --userManagementEnabled=<true/false> --licenseManagementEnabled=<true/false>
+grunt serve:<serve_value> --gkApiUrl=<Gatekeeper API Url> --suite=unitTests --hostname=<host_name> --protocol=http --userManagementEnabled=<true/false> --licenseManagementEnabled=<true/false>
 ```
 
 where
@@ -52,3 +54,24 @@ hostname	  				| No			| localhost			| Testing purpose: set the test hostname
 protocol	  				| No			| http				| http/https selection
 userManagementEnabled		| No 			| true				| Enables de use of Gatekeeper's User Management module
 licenseManagementEnabled	| No 			| true				| Enables de use of Gatekeeper's License Management module
+
+## 3. Docker Container
+
+### 1. Clone the BSS git repository
+
+```
+git clone https://github.com/sonata-nfv/son-bss.git
+```
+
+### 2. Build Docker Container
+
+```
+cd son-bss
+docker build -t son-yo-gen-bss application/ 
+```
+
+### 3. Run Sonata BSS
+
+```
+docker run -d -t -i --name son-bss -h <host_name> -p <bss_port>:1337 son-yo-gen-bss grunt serve:<serve_value> --gkApiUrl=<Gatekeeper API Url> --suite=unitTests --hostname=<host_name> --protocol=http --userManagementEnabled=<true/false> --licenseManagementEnabled=<true/false>
+```
