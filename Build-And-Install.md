@@ -17,19 +17,19 @@ This component can be deployed using the [son-install](https://github.com/sonata
 
 The BSS can be deployed using the Grunt command line:
 
-### 1. Clone the BSS git repository
+### 2.1. Clone the BSS git repository
 
 ```
 git clone https://github.com/sonata-nfv/son-bss.git
 ```
 
-### 2. Go to the Gruntfile.js file level
+### 2.2. Go to the Gruntfile.js file level
 
 ```
 cd son-bss/application/code/
 ```
 
-### 3. Get the node modules and the angular modules required
+### 2.3. Get the node modules and the angular modules required
 
 ```
 bower install
@@ -37,7 +37,7 @@ sudo npm install
 node ./node_modules/protractor/bin/webdriver-manager update
 ```
 
-### 4. Execute the grunt command
+### 2.4. Execute the grunt command
 
 ```
 grunt serve:<serve_value> --gkApiUrl=<Gatekeeper API Url> --suite=unitTests --hostname=<host_name> --protocol=http --userManagementEnabled=<true/false> --licenseManagementEnabled=<true/false>
@@ -57,20 +57,20 @@ licenseManagementEnabled	| No 			| true				| Enables de use of Gatekeeper's Lice
 
 ## 3. Docker Container
 
-### 1. Clone the BSS git repository
+### 3.1. Clone the BSS git repository
 
 ```
 git clone https://github.com/sonata-nfv/son-bss.git
 ```
 
-### 2. Build Docker Container
+### 3.2. Build Docker Container
 
 ```
 cd son-bss
 docker build -t son-yo-gen-bss application/ 
 ```
 
-### 3. Run Sonata BSS
+### 3.3. Run Sonata BSS
 
 ```
 docker run -d -t -i --name son-bss -h <host_name> -p <bss_port>:1337 son-yo-gen-bss grunt serve:<serve_value> --gkApiUrl=<Gatekeeper API Url> --suite=unitTests --hostname=<host_name> --protocol=http --userManagementEnabled=<true/false> --licenseManagementEnabled=<true/false>
