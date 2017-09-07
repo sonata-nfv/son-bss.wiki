@@ -66,13 +66,40 @@ licenseManagementEnabled	| No 			| true				| Enables the use of Gatekeeper's Lic
 
 * Docker
 
-### 3.1. Pull the BSS docker image from Docker Hub repository
+### 3.1 Obtain the BSS docker image:
+
+At this point there are two options:
+
+#### a. Get the docker image from Docher Hub 
+
+##### a.1. Pull the BSS docker image from Docker Hub repository
 
 ```
 docker pull sonatanfv/son-yo-gen-bss
 ```
 
-### 3.2. Run the Sonata BSS's Docker Container
+#### b. Build the Docker Containers 
+
+##### b.1. Clone the BSS git repository
+
+```
+git clone https://github.com/sonata-nfv/son-bss.git
+```
+
+##### b.2. Edit Dockerfiles
+
+Change the Dockerfiles from /application and /generator and point the "FROM" repository to your own Docker repository (delete the "registry.sonata-nfv.eu:5000/")
+
+##### b.3. Build Docker Container
+
+```
+cd son-bss
+docker build -t son-yo-base .
+docker build -t son-yo-gen generator/
+docker build -t son-yo-gen-bss application/
+```
+
+### 3.2. Run Sonata BSS
 
 ```
 docker run -d -t -i --name son-bss -h <host_name> -p <bss_port>:1337 son-yo-gen-bss grunt serve:<serve_value> --gkApiUrl=<Gatekeeper API Url> --suite=unitTests --hostname=<host_name> --protocol=http --userManagementEnabled=<true/false> --licenseManagementEnabled=<true/false>
