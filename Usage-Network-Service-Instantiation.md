@@ -12,7 +12,7 @@
 
 <p align="center"><img src="https://github.com/sonata-nfv/son-bss/wiki/images/ServiceInstantiationStep1.png" />
 
-### 3. Ingress and Egress fields can be filled to configure the network service at the infrastructure level (optional). Confirm the instantiation request pressing the "Yes" button.
+### 3. The Ingress and Egress fields can be filled to configure the network service at the infrastructure level (optional). Confirm the instantiation request pressing the "Yes" button.
 
 <p align="center"><img src="https://github.com/sonata-nfv/son-bss/wiki/images/ServiceInstantiationStep2.png" />
 

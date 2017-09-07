@@ -4,40 +4,45 @@
 
 There are several options to install the BSS module:
 
-## 1. Sonata Service Platform installation (recommended)
+## Option 1. Sonata Service Platform installation (recommended)
 
 This component can be deployed using the [son-install](https://github.com/sonata-nfv/son-install) script. This script deploys the entire SONATA Service Platform and the BSS is deployed like a Docker container.
 
-## 2. Grunt installation
+## Option 2. Grunt installation
+
+The BSS can be deployed using the Grunt command line:
 
 ### Prerequisites
 
 * npm
-* bower
 
-The BSS can be deployed using the Grunt command line:
+### 2.1. Install grunt and bower dependencies via npm
 
-### 2.1. Clone the BSS git repository
+```
+npm install -g --silent bower@1.7.6 grunt@1.0.1 grunt-ng-constant@2.0.1
+```
+
+### 2.2. Clone the BSS git repository
 
 ```
 git clone https://github.com/sonata-nfv/son-bss.git
 ```
 
-### 2.2. Go to the Gruntfile.js file level
+### 2.3. Go to the Gruntfile.js file level
 
 ```
 cd son-bss/application/code/
 ```
 
-### 2.3. Get the node modules and the angular modules required
+### 2.4. Get the node modules and the angular modules required
 
 ```
 bower install
-sudo npm install
+npm install
 node ./node_modules/protractor/bin/webdriver-manager update
 ```
 
-### 2.4. Execute the grunt command
+### 2.5. Execute the grunt command
 
 ```
 grunt serve:<serve_value> --gkApiUrl=<Gatekeeper API Url> --suite=unitTests --hostname=<host_name> --protocol=http --userManagementEnabled=<true/false> --licenseManagementEnabled=<true/false>
@@ -47,15 +52,15 @@ where
 
 options		  				| Required		| Default value 	| Description
 --------------------------- | ------------- | ----------------- | --------------------
-serve                       | Yes           |                   | Grunt serve configuration. Select one of the defined in the Gruntfile.js file
+serve                       | Yes           |                   | Grunt serve configuration. Select one of the defined in the Gruntfile.js file:<ul><li>development</li><li>unit_tests</li><li>integration_tests</li><li>integration</li><li>qualification</li></ul>
 gkApiUrl	  				| Yes 			| 					| Gatekeeper REST API Url
 suite		  				| No			|					| Testing purpose: select one of the test suite defined in the protractor file
 hostname	  				| No			| localhost			| Testing purpose: set the test hostname
 protocol	  				| No			| http				| http/https selection
-userManagementEnabled		| No 			| true				| Enables de use of Gatekeeper's User Management module
-licenseManagementEnabled	| No 			| true				| Enables de use of Gatekeeper's License Management module
+userManagementEnabled		| No 			| true				| Enables the use of Gatekeeper's User Management module
+licenseManagementEnabled	| No 			| true				| Enables the use of Gatekeeper's License Management module
 
-## 3. Docker Container
+## Option 3. Docker Container
 
 ### 3.1. Clone the BSS git repository
 
@@ -75,3 +80,15 @@ docker build -t son-yo-gen-bss application/
 ```
 docker run -d -t -i --name son-bss -h <host_name> -p <bss_port>:1337 son-yo-gen-bss grunt serve:<serve_value> --gkApiUrl=<Gatekeeper API Url> --suite=unitTests --hostname=<host_name> --protocol=http --userManagementEnabled=<true/false> --licenseManagementEnabled=<true/false>
 ```
+
+where
+
+options		  				| Required		| Default value 	| Description
+--------------------------- | ------------- | ----------------- | --------------------
+serve                       | Yes           |                   | Grunt serve configuration. Select one of the defined in the Gruntfile.js file:<ul><li>development</li><li>unit_tests</li><li>integration_tests</li><li>integration</li><li>qualification</li></ul>
+gkApiUrl	  				| Yes 			| 					| Gatekeeper REST API Url
+suite		  				| No			|					| Testing purpose: select one of the test suite defined in the protractor file
+hostname	  				| No			| localhost			| Testing purpose: set the test hostname
+protocol	  				| No			| http				| http/https selection
+userManagementEnabled		| No 			| true				| Enables the use of Gatekeeper's User Management module
+licenseManagementEnabled	| No 			| true				| Enables the use of Gatekeeper's License Management module
